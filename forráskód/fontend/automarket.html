@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>automarket - Használt autók, új lehetőségek</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Fejléc / Navigáció -->
+    <header class="fejlec">
+
+        <!-- Logó és szlogen egymás alatt -->
+        <div class="logo-doboz">
+            <a href="mainpage.html" class="logo-cim">automarket.hu</a>
+            <span class="logo-szlogen">Használt autók, új lehetőségek.</span>
+        </div>
+
+        <!-- Navigáció -->
+        <nav class="navigacio">
+            <a href="mainpage.html">Kezdőlap</a>
+            <a href="info.html">Rólunk</a>
+            <a href="contact.html">Kapcsolat</a>
+        </nav>
+
+        <!-- Jobb oldali linkek -->
+        <div class="fejlec-jobb">
+            <a href="automarket.html">
+                <i class="fa-solid fa-store"></i> Kereskedés
+            </a>
+            <a href="autorent.html">
+                <i class="fa-solid fa-car"></i> Bérlés
+            </a>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner-szekcio">
+        <div class="banner-tartalom">
+            <h1>Találd meg a következő autódat!</h1>
+            <p>Minőségi használt autók, megbízható forrásból. Válaszd ki a számodra tökéletes járművet, és indulj útnak!</p>
+
+            <!-- Kereső sáv -->
+            <div class="kereso-doboz">
+                <div class="kereso-mezo">
+                    <label for="marka">Márka</label>
+                    <select class="kereso-mezo" id="marka">
+                        <option value="" disabled selected hidden>Válassz márkát</option>
+                        <option value="alfa-romeo">Alfa Romeo</option>
+                        <option value="audi">Audi</option>
+                        <option value="bmw">BMW</option>
+                        <option value="citroen">Citroën</option>
+                        <option value="cupra">Cupra</option>
+                        <option value="dacia">Dacia</option>
+                        <option value="fiat">Fiat</option>
+                        <option value="ford">Ford</option>
+                        <option value="honda">Honda</option>
+                        <option value="hyundai">Hyundai</option>
+                        <option value="kia">Kia</option>
+                        <option value="mazda">Mazda</option>
+                        <option value="mercedes-benz">Mercedes-Benz</option>
+                        <option value="mini">Mini</option>
+                        <option value="nissan">Nissan</option>
+                        <option value="opel">Opel</option>
+                        <option value="peugeot">Peugeot</option>
+                        <option value="porsche">Porsche</option>
+                        <option value="renault">Renault</option>
+                        <option value="seat">Seat</option>
+                        <option value="skoda">Škoda</option>
+                        <option value="suzuki">Suzuki</option>
+                        <option value="tesla">Tesla</option>
+                        <option value="toyota">Toyota</option>
+                        <option value="volkswagen">Volkswagen</option>
+                        <option value="volvo">Volvo</option>
+                    </select>
+                </div>
+
+                <div class="kereso-mezo">
+                    <label for="modell">Modell</label>
+                    <select id="modell" class="kereso-mezo" disabled>
+                        <option value="" disabled selected hidden>Először válassz márkát</option>
+                    </select>
+                </div>
+
+                <div class="kereso-mezo">
+                    <label for="uzemanyag">Üzemanyag</label>
+                    <select class="kereso-mezo" id="uzemanyag">
+                        <option value="" disabled selected hidden>Válassz üzemanyagot</option>
+                        <option value="benzin">Benzin</option>
+                        <option value="dizel">Dízel</option>
+                        <option value="hibrid">Hibrid</option>
+                        <option value="elektromos">Elektromos</option>
+                    </select>
+                </div>
+
+                <div class="kereso-mezo">
+                    <label for="minAr">Min. ár</label>
+                    <input type="number" id="minAr" min="0" placeholder="pl. 1 000 000 Ft">
+                </div>
+
+                <div class="kereso-mezo">
+                    <label for="maxAr">Max. ár</label>
+                    <input type="number" id="maxAr" min="0" placeholder="pl. 5 000 000 Ft">
+                </div>
+
+                <div class="kereso-mezo">
+                    <label for="evjarat">Évjárat</label>
+                    
+                    <select class="kereso-mezo" id="evjarat">
+                        <option value="" disabled selected hidden>Válassz évjáratot</option>
+                    </select>
+                </div>
+
+                <button type="button" id="keresesGomb" class="kereso-gomb">
+                    <i class="fa-solid fa-magnifying-glass"></i> Keresés
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="autok-szekcio">
+        <div class="szekcio-fejlec">
+            <h2 id="autokCim">Kiemelt autóink</h2>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button type="button" id="szuroTorles" class="osszes-auto-link" style="display: none; border: none; cursor: pointer; font-size: inherit;">Szűrők törlése</button>
+                <a href="allcars.html" class="osszes-auto-link">Összes autó</a>
+            </div>
+        </div>
+
+        <!-- ide jönnek a kártyák -->
+        <div id="autokKontener"></div>
+    </div>
+
+    <!-- Lábléc -->
+    <footer class="lablec">
+        <p>2026 automarket.hu</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="car-filter.js"></script>
+    <script src="admin.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

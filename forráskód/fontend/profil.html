@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>automarket.hu - Profil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Fejléc / Navigáció -->
+    <header class="fejlec">
+        <div class="logo-doboz">
+            <a href="mainpage.html" class="logo-cim">automarket.hu</a>
+            <span class="logo-szlogen">Használt autók, új lehetőségek.</span>
+        </div>
+
+        <nav class="navigacio">
+            <a href="mainpage.html">Kezdőlap</a>
+            <a href="info.html">Rólunk</a>
+            <a href="contact.html">Kapcsolat</a>
+        </nav>
+
+        <div class="fejlec-jobb">
+            <a href="automarket.html">
+                <i class="fa-solid fa-store"></i> Kereskedés
+            </a>
+            <a href="autorent.html">
+                <i class="fa-solid fa-car"></i> Bérlés
+            </a>
+        </div>
+    </header>
+
+    <!-- Fő tartalom -->
+    <main class="fo-tartalom">
+        <div class="berles-fejlec">
+            <h1>Profilom</h1>
+            <p>Itt módosíthatja az adatait, és kezelheti a foglalásait.</p>
+        </div>
+
+        <div class="profil-oszlop" id="profilTartalom" hidden>
+
+            <!-- fejléc: kör + név -->
+            <div class="berles-urlap-doboz">
+                <div class="profil-fej">
+                    <div class="avatar" id="avatar">?</div>
+                    <div>
+                        <h2 id="profilNev"></h2>
+                        <p id="profilEmail"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- adatok -->
+            <div class="berles-urlap-doboz">
+                <h2>Adataim</h2>
+                <form id="adatUrlap" action="#" class="urlap-szerkezet" novalidate>
+                    <div class="urlap-ket-oszlop">
+                        <div class="urlap-csoport">
+                            <label for="vezeteknev">Vezetéknév</label>
+                            <input type="text" id="vezeteknev" autocomplete="family-name" required>
+                        </div>
+                        <div class="urlap-csoport">
+                            <label for="keresztnev">Keresztnév</label>
+                            <input type="text" id="keresztnev" autocomplete="given-name" required>
+                        </div>
+                    </div>
+
+                    <div class="urlap-csoport">
+                        <label for="telefon">Telefonszám</label>
+                        <input type="tel" id="telefon" autocomplete="tel"
+                               pattern="[+0-9 \(\)\-]{7,16}" title="Csak számok, szóköz, +, ( ) és - használható (7–16 karakter)" required>
+                    </div>
+
+                    <p class="urlap-sugo">Az e-mail cím a belépési név, azt nem lehet módosítani.</p>
+                    <p id="adatUzenet" class="urlap-uzenet" role="alert" hidden></p>
+                    <button type="submit" class="urlap-gomb">Adatok mentése</button>
+                </form>
+            </div>
+
+            <!-- foglalások -->
+            <div class="berles-urlap-doboz">
+                <h2>Foglalásaim</h2>
+                <div id="foglalasLista"></div>
+                <p id="foglalasUzenet" class="urlap-uzenet" role="alert" hidden></p>
+            </div>
+
+            <!-- jelszó -->
+            <div class="berles-urlap-doboz">
+                <h2>Jelszó módosítása</h2>
+                <form id="jelszoUrlap" action="#" class="urlap-szerkezet" novalidate>
+                    <div class="urlap-csoport">
+                        <label for="regiJelszo">Jelenlegi jelszó</label>
+                        <input type="password" id="regiJelszo" autocomplete="current-password" required>
+                    </div>
+                    <div class="urlap-ket-oszlop">
+                        <div class="urlap-csoport">
+                            <label for="ujJelszo">Új jelszó</label>
+                            <input type="password" id="ujJelszo" placeholder="Legalább 8 karakter" autocomplete="new-password" required>
+                        </div>
+                        <div class="urlap-csoport">
+                            <label for="ujJelszo2">Új jelszó újra</label>
+                            <input type="password" id="ujJelszo2" autocomplete="new-password" required>
+                        </div>
+                    </div>
+                    <p id="jelszoUzenet" class="urlap-uzenet" role="alert" hidden></p>
+                    <button type="submit" class="urlap-gomb">Jelszó módosítása</button>
+                </form>
+            </div>
+
+            <!-- fiók törlése -->
+            <div class="berles-urlap-doboz">
+                <h2>Fiók törlése</h2>
+                <p class="urlap-sugo">A fiók és a hozzá tartozó foglalások végleg törlődnek.</p>
+                <button type="button" class="gomb-kicsi veszely" id="torlesNyit">Fiók törlése</button>
+
+                <form id="torlesUrlap" action="#" class="urlap-szerkezet" novalidate hidden>
+                    <div class="urlap-csoport">
+                        <label for="torlesJelszo">A megerősítéshez írja be a jelszavát</label>
+                        <input type="password" id="torlesJelszo" autocomplete="current-password" required>
+                    </div>
+                    <p id="torlesUzenet" class="urlap-uzenet" role="alert" hidden></p>
+                    <button type="submit" class="gomb-kicsi veszely">Végleges törlés</button>
+                </form>
+            </div>
+
+            <div class="vissza-link-doboz" style="margin-top: 0;">
+                <button type="button" class="gomb-kicsi" id="kilepGomb">Kilépés</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lábléc -->
+    <footer class="lablec">
+        <p>2026 automarket.hu</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="profil.js"></script>
+
+</body>
+</html>

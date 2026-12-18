@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>automarket.hu - Kapcsolat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Fejléc / Navigáció -->
+    <header class="fejlec">
+        <div class="logo-doboz">
+            <a href="mainpage.html" class="logo-cim">automarket.hu</a>
+            <span class="logo-szlogen">Használt autók, új lehetőségek.</span>
+        </div>
+
+        <nav class="navigacio">
+            <a href="mainpage.html">Kezdőlap</a>
+            <a href="info.html">Rólunk</a>
+            <a href="contact.html">Kapcsolat</a>
+        </nav>
+
+        <div class="fejlec-jobb">
+            <a href="automarket.html">
+                <i class="fa-solid fa-store"></i> Kereskedés
+            </a>
+            <a href="autorent.html">
+                <i class="fa-solid fa-car"></i> Bérlés
+            </a>
+        </div>
+    </header>
+
+    <!-- Fő tartalom -->
+    <main class="fo-tartalom">
+        <div class="kapcsolat-fejlec">
+            <h1>Lépjen kapcsolatba velünk</h1>
+            <p>
+                Kérdése van az autókkal vagy a bérléssel kapcsolatban? Látogasson el telephelyünkre, vagy küldjön nekünk üzenetet az alábbi űrlapon keresztül.
+            </p>
+        </div>
+
+        <div class="kapcsolat-racs">
+            <!-- Elérhetőségek -->
+            <div class="elerhetosegek-doboz">
+                <h2><i class="fa-solid fa-address-book"></i> Elérhetőségeink</h2>
+                <ul class="elerhetosegek-lista">
+                    <li>
+                        <i class="fa-solid fa-map-pin"></i>
+                        <div>
+                            <strong>Cím:</strong>
+                            <span>1134 Budapest, Autó utca 12.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <strong>Telefonszám:</strong>
+                            <span>+36 1 234 5678</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <strong>E-mail cím:</strong>
+                            <span>info@automarket.hu</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <strong>Nyitvatartás:</strong>
+                            <span>Hétfő - Péntek: 08:00 - 18:00</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Üzenetküldő űrlap -->
+            <div class="urlap-doboz-kulso">
+                <h2><i class="fa-solid fa-paper-plane"></i> Küldjön üzenetet</h2>
+                <form id="uzenetUrlap" action="#" method="POST" class="kapcsolat-urlap">
+                    <div class="urlap-csoport">
+                        <label for="nev">Az Ön neve</label>
+                        <input type="text" id="nev" name="nev" placeholder="Kovács János" required>
+                    </div>
+                    <div class="urlap-csoport">
+                        <label for="email">E-mail címe</label>
+                        <input type="email" id="email" name="email" placeholder="pelda@email.hu" required>
+                    </div>
+                    <div class="urlap-csoport">
+                        <label for="uzenet">Üzenet</label>
+                        <textarea id="uzenet" name="uzenet" rows="4" placeholder="Írja meg kérdését..." required></textarea>
+                    </div>
+                    <p id="urlapUzenet" class="urlap-uzenet" role="alert" hidden></p>
+                    <button type="submit" class="urlap-gomb">Üzenet elküldése</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lábléc -->
+    <footer class="lablec">
+        <p>2026 automarket.hu</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+    const urlap = document.getElementById('uzenetUrlap');
+    const uzenet = document.getElementById('urlapUzenet');
+
+    const fiok = Auth.aktualis();
+    if (fiok) {
+        document.getElementById('nev').value = fiok.nev;
+        document.getElementById('email').value = fiok.email;
+    }
+
+    urlap.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!urlap.checkValidity()) {
+            urlap.reportValidity();
+            return;
+        }
+        Auth.kiir(uzenet, 'Köszönjük, üzenetét megkaptuk!', false);
+        document.getElementById('uzenet').value = "";
+    });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>automarket.hu - Regisztráció</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Fejléc / Navigáció -->
+    <header class="fejlec">
+        <div class="logo-doboz">
+            <a href="mainpage.html" class="logo-cim">automarket.hu</a>
+            <span class="logo-szlogen">Használt autók, új lehetőségek.</span>
+        </div>
+
+        <nav class="navigacio">
+            <a href="mainpage.html">Kezdőlap</a>
+            <a href="info.html">Rólunk</a>
+            <a href="contact.html">Kapcsolat</a>
+        </nav>
+
+        <div class="fejlec-jobb">
+            <a href="automarket.html">
+                <i class="fa-solid fa-store"></i> Kereskedés
+            </a>
+            <a href="autorent.html">
+                <i class="fa-solid fa-car"></i> Bérlés
+            </a>
+        </div>
+    </header>
+
+    <!-- Fő tartalom -->
+    <main class="fo-tartalom">
+        <div class="berles-fejlec">
+            <h1>Regisztráció</h1>
+            <p>Autót bérelni csak regisztrált felhasználó tud. Hozzon létre egy fiókot, a foglalásait pedig később a profiljában kezelheti, szükség esetén le is mondhatja.</p>
+        </div>
+
+        <div class="berles-urlap-doboz">
+            <h2>Adja meg az adatait</h2>
+
+            <form id="regisztracioUrlap" action="#" class="urlap-szerkezet" novalidate>
+                <div class="urlap-ket-oszlop">
+                    <div class="urlap-csoport">
+                        <label for="vezeteknev">Vezetéknév</label>
+                        <input type="text" id="vezeteknev" placeholder="Kovács" autocomplete="family-name" required>
+                    </div>
+                    <div class="urlap-csoport">
+                        <label for="keresztnev">Keresztnév</label>
+                        <input type="text" id="keresztnev" placeholder="János" autocomplete="given-name" required>
+                    </div>
+                </div>
+
+                <div class="urlap-ket-oszlop">
+                    <div class="urlap-csoport">
+                        <label for="telefon">Telefonszám</label>
+                        <input type="tel" id="telefon" placeholder="+36 30 123 4567" autocomplete="tel"
+                               pattern="[+0-9 \(\)\-]{7,16}" title="Csak számok, szóköz, +, ( ) és - használható (7–16 karakter)" required>
+                    </div>
+                    <div class="urlap-csoport">
+                        <label for="email">E-mail cím</label>
+                        <input type="email" id="email" placeholder="pelda@email.hu" autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="urlap-csoport">
+                    <label for="jelszo">Jelszó</label>
+                    <input type="password" id="jelszo" placeholder="Legalább 8 karakter, betű és szám" autocomplete="new-password" required>
+                </div>
+
+                <label class="pipa-sor">
+                    <input type="checkbox" id="hozzajarulas" required>
+                    <span>Elfogadom az adataim kezelését a foglalás lebonyolítása céljából.</span>
+                </label>
+
+                <p id="uzenet" class="urlap-uzenet" role="alert" hidden></p>
+
+                <button type="submit" class="urlap-gomb">Regisztráció</button>
+            </form>
+        </div>
+
+        <div class="vissza-link-doboz">
+            <p class="link-sor">Már van fiókja? <a href="#" id="loginLink">Jelentkezzen be</a></p>
+            <a href="mainpage.html">Vissza a kezdőlapra</a>
+        </div>
+    </main>
+
+    <!-- Lábléc -->
+    <footer class="lablec">
+        <p>2026 automarket.hu</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="register.js"></script>
+
+</body>
+</html>

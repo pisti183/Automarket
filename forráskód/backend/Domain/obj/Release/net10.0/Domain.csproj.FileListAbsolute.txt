@@ -1,0 +1,13 @@
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\bin\Release\net10.0\Domain.deps.json
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\bin\Release\net10.0\Domain.dll
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\bin\Release\net10.0\Domain.pdb
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\Domain.AssemblyInfoInputs.cache
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\Domain.AssemblyInfo.cs
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\Domain.csproj.CoreCompileInputs.cache
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\Domain.sourcelink.json
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\Domain.dll
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\refint\Domain.dll
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\Domain.pdb
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\ref\Domain.dll
+C:\Users\pisti\source\repos\Auto_kereskedes\Domain\obj\Release\net10.0\Domain.csproj.Up2Date

@@ -1,0 +1,1591 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Auto_kereskedes",
+    "version": "1.0"
+  },
+  "paths": {
+    "/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/autoBerles/cars": {
+      "get": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BerAuto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BerAuto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BerAuto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoBerles/dates": {
+      "get": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "parameters": [
+          {
+            "name": "berAutoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoglalasiIdoszak"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoglalasiIdoszak"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoglalasiIdoszak"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoBerles/reserve": {
+      "post": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BerFoglalas"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BerFoglalas"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BerFoglalas"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/autoBerles/reservationsByUser": {
+      "get": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoBerles/allreservations": {
+      "get": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoBerles/addreservation": {
+      "post": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewReservationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewReservationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewReservationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FelhasznaloFoglalasai"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoBerles/reservationForUpdate": {
+      "get": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "parameters": [
+          {
+            "name": "berFoglalasId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BerFoglalas"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BerFoglalas"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BerFoglalas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoBerles/updateReservation": {
+      "post": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReservationRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReservationRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReservationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BerFoglalas"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BerFoglalas"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BerFoglalas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoBerles/deleteReservation": {
+      "post": {
+        "tags": [
+          "AutoBerles"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/autoKereskedes": {
+      "get": {
+        "tags": [
+          "AutoKereskedes"
+        ],
+        "parameters": [
+          {
+            "name": "IsCancellationRequested",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "CanBeCanceled",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "WaitHandle.Handle",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/IntPtr"
+            }
+          },
+          {
+            "name": "WaitHandle.SafeWaitHandle.IsInvalid",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "WaitHandle.SafeWaitHandle.IsClosed",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoKereskedes/filter": {
+      "get": {
+        "tags": [
+          "AutoKereskedes"
+        ],
+        "parameters": [
+          {
+            "name": "Marka",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Tipus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Uzemanyag",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "MinAr",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "MaxAr",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "GyartasiEv",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoKereskedes/filters/all": {
+      "get": {
+        "tags": [
+          "AutoKereskedes"
+        ],
+        "parameters": [
+          {
+            "name": "IsCancellationRequested",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "CanBeCanceled",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "WaitHandle.Handle",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/IntPtr"
+            }
+          },
+          {
+            "name": "WaitHandle.SafeWaitHandle.IsInvalid",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "WaitHandle.SafeWaitHandle.IsClosed",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KartyaRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoKereskedes/complete": {
+      "get": {
+        "tags": [
+          "AutoKereskedes"
+        ],
+        "parameters": [
+          {
+            "name": "KerAutoTeljesId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Marka",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Tipus",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Ar",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "KilometeroraAllas",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Evjarat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/KerAutoTeljes"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KerAutoTeljes"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KerAutoTeljes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/autoKereskedes/newcar": {
+      "post": {
+        "tags": [
+          "AutoKereskedes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KerAutoTeljes"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KerAutoTeljes"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/KerAutoTeljes"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/autoKereskedes/deletecar": {
+      "post": {
+        "tags": [
+          "AutoKereskedes"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/felhasznalok/registerUser": {
+      "post": {
+        "tags": [
+          "FelhasznaloKezeles"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Felhasznalo"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Felhasznalo"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Felhasznalo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/felhasznalok/userAccount": {
+      "get": {
+        "tags": [
+          "FelhasznaloKezeles"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/felhasznalok/allUserAccount": {
+      "get": {
+        "tags": [
+          "FelhasznaloKezeles"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/felhasznalok/updateUser": {
+      "post": {
+        "tags": [
+          "FelhasznaloKezeles"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Felhasznalo"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Felhasznalo"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Felhasznalo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/felhasznalok/userAccount/reservation": {
+      "get": {
+        "tags": [
+          "FelhasznaloKezeles"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Felhasznalo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/felhasznalok/deleteUser": {
+      "post": {
+        "tags": [
+          "FelhasznaloKezeles"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BerAuto": {
+        "required": [
+          "berlesNapiAra",
+          "kivitel",
+          "marka",
+          "modell",
+          "uzemanyag",
+          "valtoTipus"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rendszam": {
+            "type": "string",
+            "nullable": true
+          },
+          "marka": {
+            "type": "string",
+            "nullable": true
+          },
+          "modell": {
+            "type": "string",
+            "nullable": true
+          },
+          "kivitel": {
+            "type": "string",
+            "nullable": true
+          },
+          "uzemanyag": {
+            "type": "string",
+            "nullable": true
+          },
+          "valtoTipus": {
+            "type": "string",
+            "nullable": true
+          },
+          "berlesNapiAra": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "berFoglalasok": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BerFoglalas"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BerFoglalas": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "berAutoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "berAuto": {
+            "$ref": "#/components/schemas/BerAuto"
+          },
+          "felhasznaloId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "felhasznalo": {
+            "$ref": "#/components/schemas/Felhasznalo"
+          },
+          "atvetelDatuma": {
+            "type": "string",
+            "format": "date"
+          },
+          "visszaadasDatuma": {
+            "type": "string",
+            "format": "date"
+          },
+          "atvetelHelyszine": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Felhasznalo": {
+        "required": [
+          "email",
+          "jelszo",
+          "keresztNev",
+          "telefonszam",
+          "vezetekNev"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "vezetekNev": {
+            "type": "string",
+            "nullable": true
+          },
+          "keresztNev": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "telefonszam": {
+            "type": "string",
+            "nullable": true
+          },
+          "jelszo": {
+            "type": "string",
+            "nullable": true
+          },
+          "jogosultsagiCsoport": {
+            "type": "string",
+            "nullable": true
+          },
+          "berFoglalasok": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BerFoglalas"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FelhasznaloFoglalasai": {
+        "type": "object",
+        "properties": {
+          "auto": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "atvetelDatuma": {
+            "type": "string",
+            "format": "date",
+            "readOnly": true
+          },
+          "visszahozasDatuma": {
+            "type": "string",
+            "format": "date",
+            "readOnly": true
+          },
+          "atvetelHelyszine": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FoglalasiIdoszak": {
+        "required": [
+          "idoszakKezdete",
+          "idoszakVege"
+        ],
+        "type": "object",
+        "properties": {
+          "idoszakKezdete": {
+            "type": "string",
+            "format": "date"
+          },
+          "idoszakVege": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "IntPtr": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "KartyaRequest": {
+        "required": [
+          "ar",
+          "evjarat",
+          "kilometeroraAllas",
+          "marka",
+          "tipus"
+        ],
+        "type": "object",
+        "properties": {
+          "kerAutoTeljesId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "marka": {
+            "type": "string",
+            "nullable": true
+          },
+          "tipus": {
+            "type": "string",
+            "nullable": true
+          },
+          "ar": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kilometeroraAllas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "evjarat": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "KerAutoFelszereltseg": {
+        "required": [
+          "abs",
+          "afaVisszaigenyelheto",
+          "allithatoKormany",
+          "asr",
+          "bluetotthosKihangosito",
+          "derekTamasz",
+          "elektromosAblak",
+          "elektromosUlesAllitas",
+          "elsoHatsoParkoloradar",
+          "erintoKijelzo",
+          "esoSzenzor",
+          "esp",
+          "futhetoKormany",
+          "futhetoTukor",
+          "futhetoUles",
+          "garancialis",
+          "gps",
+          "holtterFigyelo",
+          "inditasGatlo",
+          "isofixRendszer",
+          "kerAutoTeljes",
+          "kikapcsolhatoLegzsak",
+          "konnyufemFelni",
+          "kozepsoKartamasz",
+          "oldalLegzsak",
+          "riaszto",
+          "szervokormany",
+          "tempomat",
+          "tolatoKamera",
+          "tolatoRadar",
+          "toloTeto",
+          "usbCsatlakozo",
+          "utasoldaliLegzsak",
+          "vezetekNelkuliTelefonToltes",
+          "vezetoOldaliLegzsak",
+          "visszagurulasGatlo"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kerAutoTeljesId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kerAutoTeljes": {
+            "$ref": "#/components/schemas/KerAutoTeljes"
+          },
+          "futhetoUles": {
+            "type": "boolean"
+          },
+          "futhetoKormany": {
+            "type": "boolean"
+          },
+          "elektromosUlesAllitas": {
+            "type": "boolean"
+          },
+          "allithatoKormany": {
+            "type": "boolean"
+          },
+          "kikapcsolhatoLegzsak": {
+            "type": "boolean"
+          },
+          "vezetoOldaliLegzsak": {
+            "type": "boolean"
+          },
+          "utasoldaliLegzsak": {
+            "type": "boolean"
+          },
+          "oldalLegzsak": {
+            "type": "boolean"
+          },
+          "kozepsoKartamasz": {
+            "type": "boolean"
+          },
+          "derekTamasz": {
+            "type": "boolean"
+          },
+          "isofixRendszer": {
+            "type": "boolean"
+          },
+          "tolatoKamera": {
+            "type": "boolean"
+          },
+          "tolatoRadar": {
+            "type": "boolean"
+          },
+          "elsoHatsoParkoloradar": {
+            "type": "boolean"
+          },
+          "asr": {
+            "type": "boolean"
+          },
+          "esp": {
+            "type": "boolean"
+          },
+          "abs": {
+            "type": "boolean"
+          },
+          "visszagurulasGatlo": {
+            "type": "boolean"
+          },
+          "szervokormany": {
+            "type": "boolean"
+          },
+          "holtterFigyelo": {
+            "type": "boolean"
+          },
+          "tempomat": {
+            "type": "boolean"
+          },
+          "inditasGatlo": {
+            "type": "boolean"
+          },
+          "riaszto": {
+            "type": "boolean"
+          },
+          "elektromosAblak": {
+            "type": "boolean"
+          },
+          "futhetoTukor": {
+            "type": "boolean"
+          },
+          "toloTeto": {
+            "type": "boolean"
+          },
+          "esoSzenzor": {
+            "type": "boolean"
+          },
+          "konnyufemFelni": {
+            "type": "boolean"
+          },
+          "gps": {
+            "type": "boolean"
+          },
+          "erintoKijelzo": {
+            "type": "boolean"
+          },
+          "bluetotthosKihangosito": {
+            "type": "boolean"
+          },
+          "usbCsatlakozo": {
+            "type": "boolean"
+          },
+          "vezetekNelkuliTelefonToltes": {
+            "type": "boolean"
+          },
+          "afaVisszaigenyelheto": {
+            "type": "boolean"
+          },
+          "garancialis": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "KerAutoTeljes": {
+        "required": [
+          "ajtokSzama",
+          "ar",
+          "gyartasiEv",
+          "hengerurtartalom",
+          "kerAutoFelszereltseg",
+          "kilometerOraAllas",
+          "leiras",
+          "marka",
+          "modell",
+          "motorTipus",
+          "muszakiVizsga",
+          "okmanyokJellege",
+          "rendszam",
+          "szallithatoSzemelyekSzama",
+          "szin",
+          "teljesitmenyKw",
+          "teljesitmenyLe",
+          "uzemanyag",
+          "valtoTipus"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kerAutoFelszereltsegId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "kerAutoFelszereltseg": {
+            "$ref": "#/components/schemas/KerAutoFelszereltseg"
+          },
+          "rendszam": {
+            "type": "string",
+            "nullable": true
+          },
+          "marka": {
+            "type": "string",
+            "nullable": true
+          },
+          "modell": {
+            "type": "string",
+            "nullable": true
+          },
+          "gyartasiEv": {
+            "type": "string",
+            "nullable": true
+          },
+          "ar": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "motorTipus": {
+            "type": "string",
+            "nullable": true
+          },
+          "teljesitmenyKw": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "teljesitmenyLe": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kilometerOraAllas": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uzemanyag": {
+            "type": "string",
+            "nullable": true
+          },
+          "valtoTipus": {
+            "type": "string",
+            "nullable": true
+          },
+          "muszakiVizsga": {
+            "type": "string",
+            "format": "date"
+          },
+          "szin": {
+            "type": "string",
+            "nullable": true
+          },
+          "hengerurtartalom": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ajtokSzama": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "szallithatoSzemelyekSzama": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "okmanyokJellege": {
+            "type": "string",
+            "nullable": true
+          },
+          "leiras": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "NewReservationRequest": {
+        "required": [
+          "atvetelDatuma",
+          "berAutoId",
+          "email",
+          "teljesNev",
+          "visszaadasDatuma"
+        ],
+        "type": "object",
+        "properties": {
+          "berAutoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "teljesNev": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "atvetelDatuma": {
+            "type": "string",
+            "format": "date"
+          },
+          "visszaadasDatuma": {
+            "type": "string",
+            "format": "date"
+          },
+          "atvetelHelyszine": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateReservationRequest": {
+        "required": [
+          "atvetelDatuma",
+          "atvetHelyszine",
+          "berFoglalasId",
+          "visszaadasDatuma"
+        ],
+        "type": "object",
+        "properties": {
+          "berFoglalasId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "atvetelDatuma": {
+            "type": "string",
+            "format": "date"
+          },
+          "visszaadasDatuma": {
+            "type": "string",
+            "format": "date"
+          },
+          "atvetHelyszine": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "AutoBerles"
+    },
+    {
+      "name": "AutoKereskedes"
+    },
+    {
+      "name": "FelhasznaloKezeles"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>automarket.hu - Autóbérlés</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Fejléc / Navigáció -->
+    <header class="fejlec">
+        <div class="logo-doboz">
+            <a href="mainpage.html" class="logo-cim">automarket.hu</a>
+            <span class="logo-szlogen">Használt autók, új lehetőségek.</span>
+        </div>
+
+        <nav class="navigacio">
+            <a href="mainpage.html">Kezdőlap</a>
+            <a href="info.html">Rólunk</a>
+            <a href="contact.html">Kapcsolat</a>
+        </nav>
+
+        <div class="fejlec-jobb">
+            <a href="automarket.html">
+                <i class="fa-solid fa-store"></i> Kereskedés
+            </a>
+            <a href="autorent.html">
+                <i class="fa-solid fa-car"></i> Bérlés
+            </a>
+        </div>
+    </header>
+
+    <!-- Fő tartalom -->
+    <main class="fo-tartalom">
+        <div class="berles-fejlec">
+            <h1>Autókölcsönzés Online</h1>
+            <p>Válassza ki az Önnek megfelelő bérautót, adja meg a részleteket, és véglegesítse a foglalást.</p>
+        </div>
+
+        <!-- ha nincs belépve, csak ez látszik -->
+        <div class="figyelmeztetes-doboz" id="belepesKell" hidden>
+            <h2>A bérléshez regisztráció szükséges</h2>
+            <p>Autót csak regisztrált, bejelentkezett felhasználó foglalhat. Ha még nincs fiókja, hozzon létre egyet, ha van, jelentkezzen be.</p>
+            <div class="gomb-sor">
+                <a href="login.html?vissza=autorent.html" class="gomb-link">Bejelentkezés</a>
+                <a href="register.html?vissza=autorent.html" class="gomb-link masodlagos">Regisztráció</a>
+            </div>
+        </div>
+
+        <div id="berlesTartalom" hidden>
+            <div class="berles-infobox">
+                <div>
+                    <strong>Bérlési időtartam és átvételi rend:</strong>
+                    <p>A bérlés az elvitel napján reggel <strong>8:00 órától</strong> a visszahozás napján este <strong>18:00 óráig</strong> tart. A foglalást az átvétel napja előtt lehet lemondani a profil oldalon.</p>
+                </div>
+            </div>
+
+            <!-- 1. autó kiválasztása -->
+            <div class="berles-szekcio">
+                <h2>Válasszon bérautót a kínálatból:</h2>
+
+                <div class="auto-racs" id="autoRacs">
+                    <p style="grid-column: 1 / -1; color: #94a3b8;">Autók betöltése...</p>
+                </div>
+            </div>
+
+            <!-- 2. foglalási űrlap -->
+            <div class="berles-urlap-doboz">
+                <h2>Adja meg az adatait</h2>
+
+                <form id="foglalasUrlap" action="#" class="urlap-szerkezet" novalidate>
+                    <div class="urlap-ket-oszlop">
+                        <div class="urlap-csoport">
+                            <label for="nev">Teljes név</label>
+                            <input type="text" id="nev" placeholder="Kovács János" required>
+                        </div>
+                        <div class="urlap-csoport">
+                            <label for="telefon">Telefonszám</label>
+                            <input type="tel" id="telefon" placeholder="+36 30 123 4567" required>
+                        </div>
+                    </div>
+
+                    <div class="urlap-csoport">
+                        <label for="kivalasztott">Kiválasztott autó</label>
+                        <input type="text" id="kivalasztott" readonly placeholder="Kérjük, válasszon egy autót fentebb...">
+                    </div>
+
+                    <div class="urlap-ket-oszlop">
+                        <div class="urlap-csoport">
+                            <label for="atvetel">Átvétel dátuma (08:00 órától)</label>
+                            <input type="date" id="atvetel" required>
+                        </div>
+                        <div class="urlap-csoport">
+                            <label for="visszaadas">Visszaadás dátuma (18:00 óráig)</label>
+                            <input type="date" id="visszaadas" required>
+                        </div>
+                    </div>
+
+                    <div class="urlap-csoport">
+                        <label for="helyszin">Átvételi helyszín</label>
+                        <select id="helyszin">
+                            <option>Budapest (Központi Telephely - Autó u. 12.)</option>
+                            <option>Budapest Liszt Ferenc Repülőtér (Terminál)</option>
+                        </select>
+                    </div>
+
+                    <p id="osszeg" class="foglalas-osszeg" hidden></p>
+                    <p id="uzenet" class="urlap-uzenet" role="alert" hidden></p>
+
+                    <button type="submit" class="urlap-gomb">Foglalás véglegesítése</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="vissza-link-doboz">
+            <a href="mainpage.html">Vissza a kezdőlapra</a>
+        </div>
+    </main>
+
+    <!-- Lábléc -->
+    <footer class="lablec">
+        <p>2026 automarket.hu</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    <script src="autorent.js"></script>
+
+</body>
+</html>

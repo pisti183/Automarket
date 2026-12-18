@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>automarket.hu - Kezdőlap</title>
+    <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Fejléc / Navigáció -->
+    <header class="fejlec">
+        <div class="logo-doboz">
+            <a href="mainpage.html" class="logo-cim">automarket.hu</a>
+            <span class="logo-szlogen">Használt autók, új lehetőségek.</span>
+        </div>
+
+        <nav class="navigacio">
+            <a href="mainpage.html">Kezdőlap</a>
+            <a href="info.html">Rólunk</a>
+            <a href="contact.html">Kapcsolat</a>
+        </nav>
+
+        <div class="fejlec-jobb">
+            <a href="automarket.html">
+                <i class="fa-solid fa-store"></i> Kereskedés
+            </a>
+            <a href="autorent.html">
+                <i class="fa-solid fa-car"></i> Bérlés
+            </a>
+        </div>
+    </header>
+
+    <!-- Fő tartalom: Bemutatkozás & Telephely -->
+    <main class="fo-tartalom">
+        <!-- Szlogen és Bemutatkozás -->
+        <div class="kezdolap-szoveg-doboz">
+            <h1>Megbízható autók, prémium bérlés és kereskedés egy helyen.</h1>
+            <p>Üdvözöljük az automarket.hu hivatalos portálján. Fedezze fel járműkínálatunkat a Kereskedés menüpontban, vagy intézze el autóbérlését online.</p>
+            
+            <div class="fo-gombok-doboz">
+                <a href="automarket.html" class="fo-gomb">Kereskedés</a>
+                <a href="autorent.html" class="fo-gomb">Bérlés</a>
+            </div>
+        </div>
+
+        <!-- Térkép és Telephely szekció -->
+        <div id="kapcsolat" class="telephely-doboz">
+            <div class="telephely-szoveg">
+                <h2><i class="fa-solid fa-location-dot"></i> Hol talál meg minket?</h2>
+                <p>Központi telephelyünkön szeretettel várjuk ügyfeleinket személyes megtekintésre és ügyintézésre.</p>
+                <ul class="telephely-adatok">
+                    <li><i class="fa-solid fa-map-pin"></i> 1134 Budapest, Autó utca 12.</li>
+                    <li><i class="fa-solid fa-phone"></i> +36 1 234 5678</li>
+                    <li><i class="fa-solid fa-envelope"></i> info@automarket.hu</li>
+                </ul>
+            </div>
+            
+            <!-- Térkép helye -->
+            <div class="terkep-keret">
+                <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10778.128193019576!2d19.052718649074202!3d47.49812386949738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741dc6b052a794b%3A0xb7b2d1538c99b362!2sAut%C3%B3!5e0!3m2!1shu!2shu!4v1715699486343!5m2!1shu!2shu" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- Miért válassz minket? Szekció -->
+    <section class="elonyok-szekcio">
+        <div class="elonyok-fejlec">
+            <h2>Miért válassz minket?</h2>
+            <p>Mert számunkra a bizalom és az elégedettség a legfontosabb.</p>
+        </div>
+        <div class="elonyok-racs">
+            <div class="elony-elem">
+                <div class="elony-ikon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4>Ellenőrzött járművek</h4>
+                <p>Minden autót alaposan ellenőrzünk.</p>
+            </div>
+            <div class="elony-elem">
+                <div class="elony-ikon"><i class="fa-solid fa-handshake"></i></div>
+                <h4>Megbízható partner</h4>
+                <p>Több éves tapasztalat a használtautó-piacon.</p>
+            </div>
+            <div class="elony-elem">
+                <div class="elony-ikon"><i class="fa-solid fa-star"></i></div>
+                <h4>Kedvező árak</h4>
+                <p>Minőségi autók reális áron.</p>
+            </div>
+            <div class="elony-elem">
+                <div class="elony-ikon"><i class="fa-solid fa-headset"></i></div>
+                <h4>Segítőkész ügyfélszolgálat</h4>
+                <p>Kérdéseidre gyorsan válaszolunk.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lábléc -->
+    <footer class="lablec">
+        <p>2026 automarket.hu</p>
+    </footer>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

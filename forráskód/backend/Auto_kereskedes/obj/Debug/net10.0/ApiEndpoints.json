@@ -1,0 +1,570 @@
+[
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "AddNewReservation",
+    "RelativePath": "api/autoBerles/addreservation",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Domain.Entities.NewReservationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Domain.Entities.FelhasznaloFoglalasai",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "GetAllReservations",
+    "RelativePath": "api/autoBerles/allreservations",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Domain.Entities.FelhasznaloFoglalasai, Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "GetAllCars",
+    "RelativePath": "api/autoBerles/cars",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Domain.Entities.BerAuto, Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "GetReservedDates",
+    "RelativePath": "api/autoBerles/dates",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "berAutoId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Domain.Entities.FoglalasiIdoszak, Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "DeleteReservation",
+    "RelativePath": "api/autoBerles/deleteReservation",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "berFoglalasId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "GetReservationForUpdate",
+    "RelativePath": "api/autoBerles/reservationForUpdate",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "berFoglalasId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Domain.Entities.BerFoglalas",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "GetAllReservationsByUser",
+    "RelativePath": "api/autoBerles/reservationsByUser",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Domain.Entities.FelhasznaloFoglalasai, Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "ReserveCar",
+    "RelativePath": "api/autoBerles/reserve",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "foglalas",
+        "Type": "Domain.Entities.BerFoglalas",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoBerlesController",
+    "Method": "UpdateReservation",
+    "RelativePath": "api/autoBerles/updateReservation",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Domain.Entities.UpdateReservationRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Domain.Entities.BerFoglalas",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoKereskedesController",
+    "Method": "TopFour",
+    "RelativePath": "api/autoKereskedes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "IsCancellationRequested",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "CanBeCanceled",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "WaitHandle.Handle",
+        "Type": "System.IntPtr",
+        "IsRequired": false
+      },
+      {
+        "Name": "WaitHandle.SafeWaitHandle.IsInvalid",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "WaitHandle.SafeWaitHandle.IsClosed",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Domain.Entities.KartyaRequest, Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoKereskedesController",
+    "Method": "GetCompleteAutoInfo",
+    "RelativePath": "api/autoKereskedes/complete",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "KerAutoTeljesId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "Marka",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Tipus",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Ar",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "KilometeroraAllas",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Evjarat",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Domain.Entities.KerAutoTeljes",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoKereskedesController",
+    "Method": "DeleteCar",
+    "RelativePath": "api/autoKereskedes/deletecar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "kerAutoTeljesId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoKereskedesController",
+    "Method": "FilteredCars",
+    "RelativePath": "api/autoKereskedes/filter",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Marka",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Tipus",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Uzemanyag",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "MinAr",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "MaxAr",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "GyartasiEv",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Domain.Entities.KartyaRequest, Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoKereskedesController",
+    "Method": "FilterForAll",
+    "RelativePath": "api/autoKereskedes/filters/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "IsCancellationRequested",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "CanBeCanceled",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "WaitHandle.Handle",
+        "Type": "System.IntPtr",
+        "IsRequired": false
+      },
+      {
+        "Name": "WaitHandle.SafeWaitHandle.IsInvalid",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "WaitHandle.SafeWaitHandle.IsClosed",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Domain.Entities.KartyaRequest, Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AutoKereskedesController",
+    "Method": "AddNewCar",
+    "RelativePath": "api/autoKereskedes/newcar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "teljes",
+        "Type": "Domain.Entities.KerAutoTeljes",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.FelhasznaloKezelesController",
+    "Method": "GetAllUserAccount",
+    "RelativePath": "api/felhasznalok/allUserAccount",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "Domain.Entities.Felhasznalo",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.FelhasznaloKezelesController",
+    "Method": "DeleteUserAccount",
+    "RelativePath": "api/felhasznalok/deleteUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.FelhasznaloKezelesController",
+    "Method": "RegisterUser",
+    "RelativePath": "api/felhasznalok/registerUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "felhasznalo",
+        "Type": "Domain.Entities.Felhasznalo",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.FelhasznaloKezelesController",
+    "Method": "UpdateUserAccount",
+    "RelativePath": "api/felhasznalok/updateUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "felhasznalo",
+        "Type": "Domain.Entities.Felhasznalo",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Domain.Entities.Felhasznalo",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.FelhasznaloKezelesController",
+    "Method": "GetUserAccount",
+    "RelativePath": "api/felhasznalok/userAccount",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Domain.Entities.Felhasznalo",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.FelhasznaloKezelesController",
+    "Method": "GetUserDataForReservation",
+    "RelativePath": "api/felhasznalok/userAccount/reservation",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Domain.Entities.Felhasznalo",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Auto_kereskedes.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Domain.Entities.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
